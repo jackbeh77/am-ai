@@ -1,0 +1,14 @@
+# ===== 不要上传钥匙文件 =====
+.env
+
+# ===== 不要上传依赖目录 =====
+# node_modules 里的文件太多，而且可以通过 npm install 重新下载
+node_modules/
+
+# ===== 系统生成的垃圾文件 =====
+.DS_Store
+Thumbs.db
+
+# ===== 日志文件 =====
+*.log
+npm-debug.log*

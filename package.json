@@ -1,0 +1,12 @@
+{
+  "name": "am-ai",
+  "version": "0.1.0",
+  "description": "AM AI - 我的第一个 AI 应用",
+  "type": "module",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "dotenv": "^16.4.5"
+  }
+}

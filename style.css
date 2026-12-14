@@ -1,0 +1,184 @@
+/* ===== 基础设置：清掉浏览器自带的边距，统一字体 ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: -apple-system, "PingFang SC", "Helvetica Neue", sans-serif;
+  background: #f2f3f5;
+  color: #1a1a1a;
+  /* 让页面占满手机屏幕高度，且不被浏览器地址栏挡住 */
+  height: 100dvh;
+  overflow: hidden;
+}
+
+/* ===== 整体布局：上中下三段，中间自动撑开 ===== */
+.app {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  max-width: 480px;
+  margin: 0 auto;
+  background: #ffffff;
+}
+
+/* ===== 顶部栏 ===== */
+.topbar {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 14px 16px;
+  /* 适配 iPhone 刘海：多留一点顶部空间 */
+  padding-top: calc(14px + env(safe-area-inset-top));
+  border-bottom: 1px solid #ebedf0;
+  background: #ffffff;
+}
+
+.logo {
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #4c6ef5, #7048e8);
+  color: #fff;
+  font-size: 13px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  letter-spacing: 0.5px;
+}
+
+.title {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+/* ===== 顶部右侧的「清空」按钮 ===== */
+.clear-btn {
+  margin-left: auto;
+  border: 1px solid #e3e5e8;
+  background: #ffffff;
+  color: #666;
+  font-size: 13px;
+  padding: 5px 12px;
+  border-radius: 14px;
+  cursor: pointer;
+  transition: all 0.15s;
+}
+
+.clear-btn:active {
+  background: #f2f3f5;
+  color: #1a1a1a;
+}
+
+/* ===== 聊天区域：内容多了可以滚动 ===== */
+.chat {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  -webkit-overflow-scrolling: touch;
+}
+
+/* ===== 一条消息 ===== */
+.bubble {
+  display: flex;
+  gap: 8px;
+  align-items: flex-start;
+}
+
+.bubble .text {
+  padding: 10px 13px;
+  border-radius: 14px;
+  font-size: 15px;
+  line-height: 1.55;
+  max-width: 78%;
+  word-break: break-word;
+}
+
+/* 机器人：靠左，灰色气泡 */
+.bubble.bot .text {
+  background: #f2f3f5;
+  border-top-left-radius: 4px;
+}
+
+/* 用户：靠右，蓝色气泡 */
+.bubble.user {
+  flex-direction: row-reverse;
+}
+
+.bubble.user .text {
+  background: #4c6ef5;
+  color: #fff;
+  border-top-right-radius: 4px;
+}
+
+.avatar {
+  flex: 0 0 auto;
+  width: 30px;
+  height: 30px;
+  border-radius: 9px;
+  background: linear-gradient(135deg, #4c6ef5, #7048e8);
+  color: #fff;
+  font-size: 11px;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ===== 出错时的样子：红字 + 红边框 ===== */
+.bubble .text.error {
+  background: #fff2f0;
+  color: #d63031;
+  border: 1px solid #ffccc7;
+  white-space: pre-wrap;
+}
+
+/* ===== 底部输入栏 ===== */
+.inputbar {
+  display: flex;
+  gap: 8px;
+  padding: 10px 12px;
+  /* 适配 iPhone 底部小黑条 */
+  padding-bottom: calc(10px + env(safe-area-inset-bottom));
+  border-top: 1px solid #ebedf0;
+  background: #ffffff;
+}
+
+.inputbar input {
+  flex: 1;
+  border: 1px solid #e3e5e8;
+  border-radius: 20px;
+  padding: 10px 15px;
+  font-size: 15px;
+  outline: none;
+  background: #f7f8fa;
+  /* 关键：iOS 上字号小于 16px 会自动放大页面，这里专门处理 */
+  font-size: 16px;
+}
+
+.inputbar input:focus {
+  border-color: #4c6ef5;
+  background: #ffffff;
+}
+
+.inputbar button {
+  border: none;
+  border-radius: 20px;
+  padding: 0 18px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #fff;
+  background: #4c6ef5;
+  cursor: pointer;
+  transition: opacity 0.15s;
+}
+
+.inputbar button:active {
+  opacity: 0.7;
+}
